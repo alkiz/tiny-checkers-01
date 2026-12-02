@@ -57,7 +57,7 @@ def do(b,pa):
 def undo(b,pa,pc,tk):
  b[pa[0]]=pc;b[pa[-1]]=0
  for m,v in tk:b[m]=v
-# F1: trap-6/mob3/king210, trials 1043/1002/1039/1054, mean 1034.5 vs D1 989.75
+# F1 trap-6: confirmed 1017.4 vs D1 989.8, 17 samples, 3/4 keys
 def ev(b):
  t=0;m=0
  for i,pc in enumerate(b):

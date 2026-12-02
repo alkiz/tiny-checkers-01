@@ -57,25 +57,34 @@ def do(b,pa):
 def undo(b,pa,pc,tk):
  b[pa[0]]=pc;b[pa[-1]]=0
  for m,v in tk:b[m]=v
+# mobility x3 + trapped-piece penalty 6 per 0-move piece (tuned 4/6/8, 6 best)
 def ev(b):
  t=0;m=0
  for i,pc in enumerate(b):
   if pc==1:
    t+=100+7*(i//4)+(4 if i<4 else 0)
+   c=0
    for d,dr in ST[i]:
-    if dr==1 and not b[d]:m+=1
+    if dr==1 and not b[d]:m+=1;c+=1
+   if c<1:m-=6
   elif pc==2:
    t+=210+(3 if 9<=i<23 else 0)
+   c=0
    for d,dr in ST[i]:
-    if not b[d]:m+=1
+    if not b[d]:m+=1;c+=1
+   if c<1:m-=6
   elif pc==-1:
    t-=100+7*(7-i//4)+(4 if i>27 else 0)
+   c=0
    for d,dr in ST[i]:
-    if dr==-1 and not b[d]:m-=1
+    if dr==-1 and not b[d]:m-=1;c+=1
+   if c<1:m+=6
   elif pc==-2:
    t-=210+(3 if 9<=i<23 else 0)
+   c=0
    for d,dr in ST[i]:
-    if not b[d]:m-=1
+    if not b[d]:m-=1;c+=1
+   if c<1:m+=6
  return t+3*m
 TT={};N=[0];LIM=12000
 class A(Exception):pass
